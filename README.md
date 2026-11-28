@@ -3,6 +3,7 @@
 <p align="center"><i>Full Stack Engineer · AI Tinkerer · Motorbike Rider</i></p>
 
 <p align="center">
+  <a href="https://pavan-98.github.io/pavan-98/"><img src="https://img.shields.io/badge/Portfolio-pavan--98.github.io-F97316?logo=githubpages&logoColor=white" alt="Portfolio" /></a>
   <a href="https://linkedin.com/in/pavan-kalyan-neerukonda"><img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="mailto:pavan@npavankalyan.com"><img src="https://img.shields.io/badge/Email-pavan%40npavankalyan.com-D14836?logo=gmail&logoColor=white" alt="Email" /></a>
   <a href="https://github.com/pavan-98?tab=repositories"><img src="https://img.shields.io/badge/Projects-GitHub-181717?logo=github&logoColor=white" alt="Projects" /></a>
