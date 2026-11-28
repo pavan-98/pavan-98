@@ -142,6 +142,34 @@
     .grid .project h3 { font-size: 22px; }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 
+    .group + .group { margin-top: 64px; }
+    .group-head { margin-bottom: 4px; }
+    .group-head h3 { font-size: clamp(22px, 3vw, 28px); }
+    .group-head p { margin: 6px 0 0; color: var(--text-muted); }
+    .group-head + .grid, .group-head + .minis, .group-head + .early { margin-top: 20px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--bg-soft); border: 1px solid var(--border); padding: 1px 6px; border-radius: 6px; }
+
+    /* Compact cards */
+    .minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .mini { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: border-color .2s ease; }
+    .mini:hover { border-color: var(--text-muted); }
+    .mini-top { display: flex; align-items: center; gap: 10px; }
+    .mini .emoji { font-size: 22px; line-height: 1; }
+    .mini h4 { margin: 0; font: 600 18px/1.3 "Space Grotesk", Inter, sans-serif; letter-spacing: -0.01em; }
+    .mini h4 a { text-decoration: none; }
+    .mini h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .mini p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+    .mini-links { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; font-weight: 600; }
+    .mini-links a { text-decoration: none; color: var(--brand); }
+    .mini-links a + a { color: var(--text-muted); }
+    .mini-links a:hover { text-decoration: underline; }
+    @media (max-width: 900px) { .minis { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .minis { grid-template-columns: 1fr; } }
+
+    .early { display: flex; flex-wrap: wrap; gap: 8px; }
+    .early .tag { font-size: 14px; padding: 7px 14px; text-decoration: none; }
+    .early .tag:hover { color: var(--text); border-color: var(--text-muted); }
+
     [hidden] { display: none !important; }
     .empty { text-align: center; color: var(--text-muted); padding: 32px 0; }
 
@@ -180,7 +208,7 @@
       <div class="wrap">
         <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Full Stack Engineer · AI Tinkerer · Motorbike Rider</span>
         <h1>Hi, I'm Pavan. I build things people <span class="hl">actually use.</span></h1>
-        <p class="lead">Nine free, installable web apps, from loan maths to a 3D motorcycle wind tunnel. Designed, built and shipped end to end. Powered by chai, Claude and petrol.</p>
+        <p class="lead">Nine free, installable web apps, from loan maths to a 3D motorcycle wind tunnel, plus open-source developer tools and a few things with solder on them. Designed, built and shipped end to end. Powered by chai, Claude and petrol.</p>
         <div class="actions">
           <a class="btn primary" href="#work">See what I've built
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
@@ -194,8 +222,8 @@
 
         <div class="pillars" role="list">
           <div class="pillar" role="listitem"><b>9 apps</b><span>live and installable</span></div>
-          <div class="pillar" role="listitem"><b>₹0</b><span>free, every one of them</span></div>
-          <div class="pillar" role="listitem"><b>No sign-up</b><span>open it and go</span></div>
+          <div class="pillar" role="listitem"><b>2 npm packages</b><span>open source, MIT</span></div>
+          <div class="pillar" role="listitem"><b>₹0, no sign-up</b><span>open it and go</span></div>
           <div class="pillar" role="listitem"><b>On-device</b><span>your data stays yours</span></div>
         </div>
       </div>
@@ -214,10 +242,13 @@
             <button class="chip-btn" type="button" data-filter="3d" aria-pressed="false">3D</button>
             <button class="chip-btn" type="button" data-filter="money" aria-pressed="false">Money</button>
             <button class="chip-btn" type="button" data-filter="everyday" aria-pressed="false">Everyday</button>
+            <button class="chip-btn" type="button" data-filter="devtools" aria-pressed="false">Dev tools</button>
+            <button class="chip-btn" type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
             <button class="chip-btn" type="button" data-filter="oss" aria-pressed="false">Open source</button>
           </div>
         </div>
 
+        <div class="group">
         <div class="projects">
           <!-- LoanSense -->
           <article class="project" style="--accent:#2563eb" data-tags="money ai">
@@ -319,6 +350,27 @@
               </div>
             </div>
           </article>
+
+          <!-- Tara Roulette -->
+          <article class="project" style="--accent:#e9c46a" data-tags="everyday oss">
+            <a class="shot" href="https://github.com/pavan-98/roulette" tabindex="-1" aria-hidden="true"><img src="assets/projects/roulette.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Games · Multiplayer</div>
+              <h3><a href="https://github.com/pavan-98/roulette">Tara Roulette</a></h3>
+              <p class="hook">Casino night with friends. <strong>One host deals, everyone plays on their phone</strong>, joining with a 6-character code or a QR scan.</p>
+              <ul class="feats">
+                <li>A full felt layout built for phones, with straight, split, street, corner and six-line bets</li>
+                <li>Dealer tools: chip ledger with CSV export, a live heatmap and house exposure per number</li>
+                <li>Provably fair: each spin's seed hash is published before betting and checked on every device</li>
+                <li>Big-screen spectator mode, and a solo practice mode that works offline</li>
+              </ul>
+              <div class="stack"><span class="tag">Preact</span><span class="tag">Durable Objects</span><span class="tag">WebSockets</span><span class="tag">PWA</span></div>
+              <div class="links">
+                <a class="btn go" href="https://github.com/pavan-98/roulette">See the source</a>
+              </div>
+              <p class="note">For fun among friends. No real-money gambling happens in the app.</p>
+            </div>
+          </article>
         </div>
 
         <div class="grid">
@@ -342,7 +394,7 @@
           </article>
 
           <!-- Daily Dev Console -->
-          <article class="project" style="--accent:#4f46e5" data-tags="ai everyday">
+          <article class="project" style="--accent:#4f46e5" data-tags="ai everyday devtools">
             <a class="shot" href="https://dailydevconsole.vercel.app" tabindex="-1" aria-hidden="true"><img src="assets/projects/dev-console.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
             <div class="body">
               <div class="kicker"><i></i>Developer tools</div>
@@ -398,6 +450,140 @@
               <p class="note">The live app is private to its residents.</p>
             </div>
           </article>
+        </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <h3>Open-source developer tools</h3>
+            <p>Published on npm, MIT licensed.</p>
+          </div>
+          <div class="grid">
+            <!-- repo-onboard -->
+            <article class="project" style="--accent:#a78bfa" data-tags="devtools ai oss">
+              <a class="shot" href="https://github.com/pavan-98/repo-onboard" tabindex="-1" aria-hidden="true"><img src="assets/projects/repo-onboard.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+              <div class="body">
+                <div class="kicker"><i></i>CLI · AI coding agents</div>
+                <h3><a href="https://github.com/pavan-98/repo-onboard">repo-onboard</a></h3>
+                <p class="hook"><strong>One source of truth for every AI coding agent and every new teammate.</strong> It reads your repo and writes the instructions for you.</p>
+                <ul class="feats">
+                  <li>Generates <code>AGENTS.md</code> with your real build, test and lint commands</li>
+                  <li>Thin adapters for Claude Code, Codex, Copilot, Gemini CLI, Cursor and more</li>
+                  <li><code>repo-onboard check</code> fails CI when docs drift from the code</li>
+                </ul>
+                <div class="links">
+                  <a class="btn go" href="https://www.npmjs.com/package/repo-onboard">npm</a>
+                  <a class="btn" href="https://github.com/pavan-98/repo-onboard">Source</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- ngx-feature-flag-guard -->
+            <article class="project" style="--accent:#dd0031" data-tags="devtools oss">
+              <a class="shot" href="https://github.com/pavan-98/ngx-feature-flags" tabindex="-1" aria-hidden="true"><img src="assets/projects/ngx-feature-flags.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+              <div class="body">
+                <div class="kicker"><i></i>Angular library</div>
+                <h3><a href="https://github.com/pavan-98/ngx-feature-flags">ngx-feature-flag-guard</a></h3>
+                <p class="hook"><strong>Feature flags, the Angular way.</strong> One standard for how flags are resolved, guarded and rendered across an app.</p>
+                <ul class="feats">
+                  <li>Clear priority: remote, then local overrides, then static defaults</li>
+                  <li>A <code>*featureFlag</code> directive, a route guard and a service</li>
+                  <li>Fail-safe: anything unknown is off</li>
+                </ul>
+                <div class="links">
+                  <a class="btn go" href="https://www.npmjs.com/package/ngx-feature-flag-guard">npm</a>
+                  <a class="btn" href="https://github.com/pavan-98/ngx-feature-flags">Source</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <h3>More projects and experiments</h3>
+            <p>Smaller tools, concepts and things built for friends and clients.</p>
+          </div>
+          <div class="minis">
+            <article class="mini" data-tags="everyday">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🏪</span><span class="kicker">Angular · Vercel</span></div>
+              <h4><a href="https://business-hub-beta.vercel.app">Business Hub</a></h4>
+              <p>A themed web page for any local business, from restaurants to showrooms and boutiques, with a contact form.</p>
+              <div class="mini-links"><a href="https://business-hub-beta.vercel.app">Open the demo →</a></div>
+            </article>
+            <article class="mini" data-tags="everyday devtools">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">📄</span><span class="kicker">Puppeteer · Serverless</span></div>
+              <h4><a href="https://quote-generator-ws.vercel.app">Proposal &amp; Quote PDF Builder</a></h4>
+              <p>Write in Markdown with a live preview and get a branded A4 PDF with headers, footers and page numbers.</p>
+              <div class="mini-links"><a href="https://quote-generator-ws.vercel.app">Open the editor →</a></div>
+            </article>
+            <article class="mini" data-tags="money oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🪙</span><span class="kicker">Fintech concept</span></div>
+              <h4><a href="https://pavan-98.github.io/seggregator/">Balance Segregator</a></h4>
+              <p>Split one bank balance into purpose pots, such as rent and travel, without locking it away like a fixed deposit.</p>
+              <div class="mini-links"><a href="https://pavan-98.github.io/seggregator/">See the concept →</a><a href="https://github.com/pavan-98/seggregator">Source</a></div>
+            </article>
+            <article class="mini" data-tags="everyday oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🌦️</span><span class="kicker">Chrome extension</span></div>
+              <h4><a href="https://github.com/pavan-98/chromeweatherapp">Weather Chrome Extension</a></h4>
+              <p>The weather in your toolbar, plus a step-by-step guide to building your own Manifest V3 extension.</p>
+              <div class="mini-links"><a href="https://github.com/pavan-98/chromeweatherapp">Read the guide →</a></div>
+            </article>
+            <article class="mini" data-tags="everyday oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🎯</span><span class="kicker">Team tool</span></div>
+              <h4><a href="https://pavan-98.github.io/RandomNames/">Name Drop Selector</a></h4>
+              <p>Picks who gives the next stand-up update. Names come from the link, so a team can bookmark its own.</p>
+              <div class="mini-links"><a href="https://pavan-98.github.io/RandomNames/">Pick someone →</a><a href="https://github.com/pavan-98/RandomNames">Source</a></div>
+            </article>
+            <article class="mini" data-tags="oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🔪</span><span class="kicker">Just for fun</span></div>
+              <h4><a href="https://pavan-98.github.io/dexterquotes/">Dexter Quotes</a></h4>
+              <p>A random quote from the TV series Dexter on every visit. Open to pull requests with new quotes.</p>
+              <div class="mini-links"><a href="https://pavan-98.github.io/dexterquotes/">Get a quote →</a><a href="https://github.com/pavan-98/dexterquotes">Source</a></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <h3>Hardware and tinkering</h3>
+            <p>Where software meets solder.</p>
+          </div>
+          <div class="minis">
+            <article class="mini" data-tags="hardware oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🏍️</span><span class="kicker">Arduino</span></div>
+              <h4><a href="https://github.com/pavan-98/fpstart">Fingerprint Bike Ignition</a></h4>
+              <p>Keys can be copied, fingerprints can't. An Arduino Uno, an R307 fingerprint sensor and a relay start the bike.</p>
+              <div class="mini-links"><a href="https://github.com/pavan-98/fpstart">Wiring and code →</a></div>
+            </article>
+            <article class="mini" data-tags="hardware oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">💡</span><span class="kicker">ESP8266 · Android</span></div>
+              <h4><a href="https://github.com/pavan-98/ghome">ESP8266 Home Control</a></h4>
+              <p>Switch home appliances over Wi-Fi from an Android app, the web or Blynk, with over-the-air updates and an LCD status display.</p>
+              <div class="mini-links"><a href="https://github.com/pavan-98/ghome">Sketches and app →</a></div>
+            </article>
+            <article class="mini" data-tags="hardware oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">💬</span><span class="kicker">Windows CMD</span></div>
+              <h4><a href="https://github.com/pavan-98/lanchat">LAN Chat</a></h4>
+              <p>Accounts, logins and a group chat over a shared network folder, written entirely in batch scripts.</p>
+              <div class="mini-links"><a href="https://github.com/pavan-98/lanchat">See how →</a></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <h3>Where it started</h3>
+            <p>Early projects from 2019 to 2021.</p>
+          </div>
+          <div class="early">
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/cnext">CNEXT: e-commerce for remote areas</a>
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/gmaps">Google Maps custom navigation</a>
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/weather-app">OpenWeather app</a>
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/random-joke-generator">Random joke generator</a>
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/tindog">TinDog: Bootstrap landing page</a>
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/microsoft-clone">Microsoft homepage clone</a>
+          </div>
         </div>
         <p class="empty" hidden>Nothing in this category yet.</p>
       </div>
@@ -456,9 +642,8 @@
   <script>
     (function () {
       var buttons = document.querySelectorAll('.chip-btn');
-      var cards = document.querySelectorAll('#work .project');
-      var grid = document.querySelector('#work .grid');
-      var featured = document.querySelector('#work .projects');
+      var cards = document.querySelectorAll('#work [data-tags]');
+      var containers = document.querySelectorAll('#work .group, #work .projects, #work .grid, #work .minis, #work .early');
       var empty = document.querySelector('#work .empty');
       buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -471,7 +656,7 @@
             card.hidden = !match;
             if (match) shown++;
           });
-          [featured, grid].forEach(function (c) { c.hidden = !c.querySelector('.project:not([hidden])'); });
+          containers.forEach(function (c) { c.hidden = !c.querySelector('[data-tags]:not([hidden])'); });
           empty.hidden = shown !== 0;
         });
       });
