@@ -15,7 +15,7 @@ I care about the craft: clean architecture, great UX, and software that genuinel
 
 Outside of tech, I love long motorbiking trips, good books and podcasts, tinkering with gadgets and home automation, and connecting with people.
 
-- 🚀 Shipped **8 free, installable web apps**, from loan maths to a 3D motorcycle wind tunnel. [See them below ↓](#-things-ive-built)
+- 🚀 Shipped **9 free, installable web apps**, from loan maths to a 3D motorcycle wind tunnel. [See them below ↓](#-things-ive-built)
 - 🤖 Currently exploring **LLM apps, AI agents, RAG and the Model Context Protocol (MCP)**
 - 🛠️ Building across the stack with **Angular, React, Next.js, Node.js, AWS and GCP**
 - 👨‍💻 All my projects live in my [GitHub repos](https://github.com/pavan-98?tab=repositories)
@@ -112,6 +112,35 @@ Real products for real people: designed, built and shipped end to end. Every one
   <a href="https://parcelboard.vercel.app"><img src="https://img.shields.io/badge/Track_your_parcels-parcelboard.vercel.app-F6C400?style=for-the-badge&labelColor=141414" alt="Open Parcelboard" /></a>
   <img src="https://img.shields.io/badge/Next.js_16-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
   <img src="https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white" alt="shadcn/ui" />
+</p>
+
+<br/>
+
+<a href="https://repatlas.vercel.app"><img src="assets/projects/repatlas.jpg" alt="RepAtlas: train with a 3D coach. Your gym routine with precise form guides, muscle maps, a set logger and rest timer." width="100%" /></a>
+
+### 🏋️ [RepAtlas](https://repatlas.vercel.app): train with a 3D coach
+
+> Stop guessing at form from a 10-second clip. RepAtlas shows every lift on an animated 3D trainer, lights up the exact muscles it works, then gets out of your way while you log sets between rests.
+
+- 🧍 **A 3D trainer for every lift:** 46 exercises performed with the equipment, primary muscles glowing on each rep. Rotate, slow it down or tap any muscle
+- 📋 **Form guides that actually guide:** setup, numbered steps, coaching cues, common mistakes, breathing and tempo
+- ⏱️ **Gym Mode:** big buttons, screen stays awake, last session's weight and reps pre-filled, one tap per set and an auto rest timer that buzzes when it's time
+- 📈 **Knows when to add weight:** progressive-overload suggestions, a plate calculator and new PRs in every workout summary
+- 🫀 **3D body map:** see which muscles your routine hits, which it misses, and what you trained this week
+- 📊 **Progress:** activity calendar, volume and calorie charts, PRs with estimated 1RM and a body-weight log
+- 🔒 Works offline, no account, and your training log never leaves your phone
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://repatlas.vercel.app/exercise/bench-press"><img src="assets/projects/repatlas-bench-press.jpg" alt="RepAtlas exercise guide: Bench Press, with chest, front delts and triceps lit up on the 3D trainer" width="100%" /></a></td>
+    <td width="50%"><a href="https://repatlas.vercel.app/exercise/barbell-squat"><img src="assets/projects/repatlas-squat.jpg" alt="RepAtlas exercise guide: Barbell Squats, with quads, glutes and hamstrings lit up on the 3D trainer" width="100%" /></a></td>
+  </tr>
+</table>
+
+<p>
+  <a href="https://repatlas.vercel.app"><img src="https://img.shields.io/badge/Start_your_workout-repatlas.vercel.app-C6FF3D?style=for-the-badge&labelColor=0A0B0D" alt="Open RepAtlas" /></a>
+  <img src="https://img.shields.io/badge/Three.js-black?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/React_19-20232a?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
 </p>
 
 <br/>
