@@ -16,7 +16,7 @@ I care about the craft: clean architecture, great UX, and software that genuinel
 
 Outside of tech, I love long motorbiking trips, good books and podcasts, tinkering with gadgets and home automation, and connecting with people.
 
-- 🚀 Shipped **9 free, installable web apps**, from loan maths to a 3D motorcycle wind tunnel. [See them below ↓](#-things-ive-built)
+- 🚀 Shipped **10 free, installable web apps**, from loan maths to a 3D motorcycle wind tunnel. [See them below ↓](#-things-ive-built)
 - 🤖 Currently exploring **LLM apps, AI agents, RAG and the Model Context Protocol (MCP)**
 - 🛠️ Building across the stack with **Angular, React, Next.js, Node.js, AWS and GCP**
 - 👨‍💻 All my projects live in my [GitHub repos](https://github.com/pavan-98?tab=repositories)
@@ -142,6 +142,27 @@ Real products for real people: designed, built and shipped end to end. Every one
   <a href="https://repatlas.vercel.app"><img src="https://img.shields.io/badge/Start_your_workout-repatlas.vercel.app-C6FF3D?style=for-the-badge&labelColor=0A0B0D" alt="Open RepAtlas" /></a>
   <img src="https://img.shields.io/badge/Three.js-black?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" />
   <img src="https://img.shields.io/badge/React_19-20232a?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+</p>
+
+<br/>
+
+<a href="https://kmsense.vercel.app"><img src="assets/projects/kmsense.jpg" alt="KMSense: every rupee your vehicle costs. A dashboard gauge showing the true cost per km of a car." width="100%" /></a>
+
+### ⛽ [KMSense](https://kmsense.vercel.app): every rupee your vehicle costs
+
+> Fuel is only part of it. KMSense adds up service, insurance, loan interest and the value your vehicle loses into one honest number: **what every km really costs you**.
+
+- ⛽ **Fuel and charging log** with full-to-full mileage, for petrol, diesel, CNG and EVs
+- 🧾 **Expenses by category**, monthly spend and where the money goes
+- 🏦 **Loan tracker** built on LoanSense's maths, with a one-tap prepayment plan
+- 🔔 **Reminders** for insurance, PUC, service and FASTag by date or km, exportable to your calendar
+- 🔍 **Search any car or bike** to fill in its variant, price and claimed mileage, or **import your Fuelio history**
+- 🔒 No account: your data stays on your phone and works offline
+
+<p>
+  <a href="https://kmsense.vercel.app"><img src="https://img.shields.io/badge/Find_your_cost_per_km-kmsense.vercel.app-BEF264?style=for-the-badge&labelColor=0A0B0D" alt="Open KMSense" /></a>
+  <img src="https://img.shields.io/badge/React_19-20232a?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA" />
 </p>
 
 <br/>
