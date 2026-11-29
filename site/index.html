@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pavan Kalyan Neerukonda · Things I've Built</title>
+  <meta name="description" content="Full Stack Engineer, AI tinkerer and motorbike rider. Ten free, installable web apps, from loan maths to a 3D motorcycle wind tunnel." />
+  <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pavan Kalyan Neerukonda · Things I've Built" />
+  <meta property="og:description" content="Ten free, installable web apps, from loan maths to a 3D motorcycle wind tunnel. No sign-up, your data stays on your device." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f97316'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='34' fill='white'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --bg-elev: #ffffff;
+      --bg-soft: #efefec;
+      --text: #14161b;
+      --text-muted: #5b6070;
+      --border: #e2e2de;
+      --brand: #ea580c;
+      --brand-ink: #ffffff;
+      --shadow: 0 1px 2px rgba(20, 22, 27, .04), 0 8px 24px rgba(20, 22, 27, .06);
+      --radius: 18px;
+      --maxw: 1120px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d12;
+        --bg-elev: #12151c;
+        --bg-soft: #181c25;
+        --text: #eceef3;
+        --text-muted: #9aa1b2;
+        --border: #232835;
+        --brand: #fb923c;
+        --brand-ink: #1a0d03;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .35);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+    .muted { color: var(--text-muted); }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--border); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", sans-serif; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .logo-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; font-size: 16px; }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 560px) { .nav-links a:not(.keep) { display: none; } }
+
+    /* Hero */
+    .hero { padding: 88px 0 56px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-muted); background: var(--bg-elev); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px color-mix(in srgb, #22c55e 25%, transparent); }
+    .hero h1 { font-size: clamp(38px, 7vw, 68px); margin: 22px 0 18px; max-width: 14ch; }
+    .hero h1 .hl { color: var(--brand); }
+    .hero p.lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--text-muted); max-width: 60ch; margin: 0 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--border); background: var(--bg-elev); transition: transform .15s ease, border-color .15s ease; }
+    .btn:hover { transform: translateY(-1px); border-color: var(--text-muted); }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 56px; }
+    .pillar { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .pillar b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 22px; }
+    .pillar span { font-size: 14px; color: var(--text-muted); }
+    @media (max-width: 760px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
+    .section-head h2 { font-size: clamp(28px, 4vw, 40px); }
+    .section-head p { margin: 8px 0 0; color: var(--text-muted); max-width: 56ch; }
+
+    /* Filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-muted); }
+    .chip-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    /* Featured project cards */
+    .projects { display: grid; gap: 24px; }
+    .project { --accent: var(--brand); display: grid; grid-template-columns: 1.15fr 1fr; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: border-color .2s ease, transform .2s ease; }
+    .project:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+    .project:nth-child(even) .shot { order: 2; }
+    .shot { display: flex; align-items: center; justify-content: center; padding: 24px; background: color-mix(in srgb, var(--accent) 10%, var(--bg-soft)); position: relative; overflow: hidden; }
+    .shot img { width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); transition: transform .4s ease; }
+    .grid .shot { padding: 0; }
+    .grid .shot img { border-radius: 0; box-shadow: none; }
+    @media (max-width: 880px) { .shot { padding: 0; } .shot img { border-radius: 0; box-shadow: none; } }
+    .project:hover .shot img { transform: scale(1.02); }
+    .body { padding: 28px 30px; display: flex; flex-direction: column; gap: 14px; }
+    .kicker { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
+    .kicker i { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+    .project h3 { font-size: 28px; }
+    .project h3 a { text-decoration: none; }
+    .project h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .hook { margin: 0; font-size: 16px; color: var(--text-muted); }
+    .hook strong { color: var(--text); }
+    .feats { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
+    .feats li { position: relative; padding-left: 22px; }
+    .feats li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+    .links .btn { padding: 9px 14px; font-size: 14px; }
+    .links .btn.go { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .note { font-size: 13px; color: var(--text-muted); margin: 0; }
+
+    @media (max-width: 880px) {
+      .project { grid-template-columns: 1fr; }
+      .project:nth-child(even) .shot { order: 0; }
+      .body { padding: 22px 20px 24px; }
+      .project h3 { font-size: 24px; }
+    }
+
+    /* Compact grid */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 24px; }
+    .grid .project { grid-template-columns: 1fr; }
+    .grid .project .shot { order: 0; }
+    .grid .project h3 { font-size: 22px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+    .group + .group { margin-top: 64px; }
+    .group-head { margin-bottom: 4px; }
+    .group-head h3 { font-size: clamp(22px, 3vw, 28px); }
+    .group-head p { margin: 6px 0 0; color: var(--text-muted); }
+    .group-head + .grid, .group-head + .minis, .group-head + .early { margin-top: 20px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--bg-soft); border: 1px solid var(--border); padding: 1px 6px; border-radius: 6px; }
+
+    /* Compact cards */
+    .minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .mini { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: border-color .2s ease; }
+    .mini:hover { border-color: var(--text-muted); }
+    .mini-top { display: flex; align-items: center; gap: 10px; }
+    .mini .emoji { font-size: 22px; line-height: 1; }
+    .mini h4 { margin: 0; font: 600 18px/1.3 "Space Grotesk", Inter, sans-serif; letter-spacing: -0.01em; }
+    .mini h4 a { text-decoration: none; }
+    .mini h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .mini p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+    .mini-links { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; font-weight: 600; }
+    .mini-links a { text-decoration: none; color: var(--brand); }
+    .mini-links a + a { color: var(--text-muted); }
+    .mini-links a:hover { text-decoration: underline; }
+    @media (max-width: 900px) { .minis { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .minis { grid-template-columns: 1fr; } }
+
+    .early { display: flex; flex-wrap: wrap; gap: 8px; }
+    .early .tag { font-size: 14px; padding: 7px 14px; text-decoration: none; }
+    .early .tag:hover { color: var(--text); border-color: var(--text-muted); }
+
+    [hidden] { display: none !important; }
+    .empty { text-align: center; color: var(--text-muted); padding: 32px 0; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: start; }
+    .about p { margin: 0 0 14px; }
+    .card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .card h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); font-family: Inter, sans-serif; margin: 0 0 10px; }
+    .card + .card { margin-top: 16px; }
+    .card .stack { margin-bottom: 4px; }
+    @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 48px 0 64px; margin-top: 24px; }
+    .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact h2 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 8px; }
+    .contact p { margin: 0; color: var(--text-muted); }
+    .fine { margin-top: 40px; font-size: 13px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+    .fine a { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">P</span><span>Pavan Kalyan</span></a>
+      <nav class="nav-links" aria-label="Sections">
+        <a class="keep" href="#work">Work</a>
+        <a href="#about">About</a>
+        <a class="keep" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Full Stack Engineer · AI Tinkerer · Motorbike Rider</span>
+        <h1>Hi, I'm Pavan. I build things people <span class="hl">actually use.</span></h1>
+        <p class="lead">Ten free, installable web apps, from loan maths to a 3D motorcycle wind tunnel, plus open-source developer tools and a few things with solder on them. Designed, built and shipped end to end. Powered by chai, Claude and petrol.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See what I've built
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+          <a class="btn" href="https://github.com/pavan-98?tab=repositories">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/pavan-kalyan-neerukonda">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            LinkedIn</a>
+        </div>
+
+        <div class="pillars" role="list">
+          <div class="pillar" role="listitem"><b>10 apps</b><span>live and installable</span></div>
+          <div class="pillar" role="listitem"><b>2 npm packages</b><span>open source, MIT</span></div>
+          <div class="pillar" role="listitem"><b>₹0, no sign-up</b><span>open it and go</span></div>
+          <div class="pillar" role="listitem"><b>On-device</b><span>your data stays yours</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Things I've built</h2>
+            <p>Real products for real people. Every one installs on your phone like a native app.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="chip-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip-btn" type="button" data-filter="ai" aria-pressed="false">AI</button>
+            <button class="chip-btn" type="button" data-filter="3d" aria-pressed="false">3D</button>
+            <button class="chip-btn" type="button" data-filter="money" aria-pressed="false">Money</button>
+            <button class="chip-btn" type="button" data-filter="everyday" aria-pressed="false">Everyday</button>
+            <button class="chip-btn" type="button" data-filter="devtools" aria-pressed="false">Dev tools</button>
+            <button class="chip-btn" type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+            <button class="chip-btn" type="button" data-filter="oss" aria-pressed="false">Open source</button>
+          </div>
+        </div>
+
+        <div class="group">
+        <div class="projects">
+          <!-- LoanSense -->
+          <article class="project" style="--accent:#2563eb" data-tags="money ai">
+            <a class="shot" href="https://loansense.in" tabindex="-1" aria-hidden="true"><img src="assets/projects/loansense.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Personal finance · India</div>
+              <h3><a href="https://loansense.in">LoanSense</a></h3>
+              <p class="hook">A ₹50 lakh home loan at 8.5% for 20 years costs <strong>₹54 lakh in interest</strong>. Most EMI calculators stop at the EMI. LoanSense shows you the rest, and how to cut it.</p>
+              <ul class="feats">
+                <li>8 loan types, a prepayment planner, prepay vs invest and repo-rate change impact</li>
+                <li>Compare offers by the <em>true</em> rate including fees, and unmask "flat" dealer rates</li>
+                <li>PDF reports in English and 6 Indian languages</li>
+                <li>A public MCP server so Claude, ChatGPT, Cursor and VS Code can run exact loan maths</li>
+              </ul>
+              <div class="stack"><span class="tag">MCP server</span><span class="tag">PWA</span><span class="tag">7 languages</span></div>
+              <div class="links">
+                <a class="btn go" href="https://loansense.in">Try it free</a>
+                <a class="btn" href="https://loansense.in/mcp">Add to your AI</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Windblast Lab -->
+          <article class="project" style="--accent:#f97316" data-tags="3d ai everyday">
+            <a class="shot" href="https://windblast-lab.vercel.app" tabindex="-1" aria-hidden="true"><img src="assets/projects/windblast-lab.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Motorcycles · 3D physics</div>
+              <h3><a href="https://windblast-lab.vercel.app">Windblast Lab</a></h3>
+              <p class="hook">At 120 km/h an upright rider holds back roughly <strong>20 kg of wind</strong>. A 3D wind tunnel that shows exactly where that force goes. Built by a rider, for riders.</p>
+              <ul class="feats">
+                <li>Rotate bike and rider, change speed and crosswind, watch smoke lines and a pressure map</li>
+                <li>Live readouts for drag, power, top speed, range and helmet buffeting</li>
+                <li>Try a screen, deflector or luggage before you buy it</li>
+                <li>Bike not listed? AI builds a 3D model from its published dimensions</li>
+              </ul>
+              <div class="stack"><span class="tag">Three.js</span><span class="tag">Next.js</span><span class="tag">AI-generated models</span></div>
+              <div class="links">
+                <a class="btn go" href="https://windblast-lab.vercel.app">Open the wind lab</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Aether Weather -->
+          <article class="project" style="--accent:#6366f1" data-tags="ai everyday">
+            <a class="shot" href="https://aether-weather.nrkpavan.workers.dev" tabindex="-1" aria-hidden="true"><img src="assets/projects/aether-weather.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Weather · AI-native</div>
+              <h3><a href="https://aether-weather.nrkpavan.workers.dev">Aether Weather</a></h3>
+              <p class="hook">Weather that knows your commute. <strong>7 global forecast models</strong>, India's official alerts and an AI that writes your briefing.</p>
+              <ul class="feats">
+                <li>A WebGL sky that renders the actual conditions where you are</li>
+                <li>Radar that flows into 48 hours of forecast rain, plus cyclone tracking</li>
+                <li>Ask Aether: chat and briefings in 12 Indian languages</li>
+                <li>Trip planner with an AI-written packing list, and push alerts</li>
+              </ul>
+              <div class="stack"><span class="tag">React 19</span><span class="tag">Cloudflare Workers</span><span class="tag">WebGL</span></div>
+              <div class="links">
+                <a class="btn go" href="https://aether-weather.nrkpavan.workers.dev">Check your sky</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Parcelboard -->
+          <article class="project" style="--accent:#eab308" data-tags="everyday">
+            <a class="shot" href="https://parcelboard.vercel.app" tabindex="-1" aria-hidden="true"><img src="assets/projects/parcelboard.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Shopping · Indian couriers</div>
+              <h3><a href="https://parcelboard.vercel.app">Parcelboard</a></h3>
+              <p class="hook">Five orders, five couriers, five tracking sites. Or <strong>one board</strong>, laid out like a railway station's running-status display.</p>
+              <ul class="feats">
+                <li>Paste tracking numbers in any format; it works out the courier for each</li>
+                <li>Red signal for failed attempts, green when it's out for delivery</li>
+                <li>Share from an SMS on Android, or send the whole board as one link</li>
+                <li>Honest by design: no pretending when a courier hides behind a CAPTCHA</li>
+              </ul>
+              <div class="stack"><span class="tag">Next.js 16</span><span class="tag">shadcn/ui</span><span class="tag">Offline</span></div>
+              <div class="links">
+                <a class="btn go" href="https://parcelboard.vercel.app">Track your parcels</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- RepAtlas -->
+          <article class="project" style="--accent:#84cc16" data-tags="3d everyday">
+            <a class="shot" href="https://repatlas.vercel.app" tabindex="-1" aria-hidden="true"><img src="assets/projects/repatlas.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Fitness · 3D coach</div>
+              <h3><a href="https://repatlas.vercel.app">RepAtlas</a></h3>
+              <p class="hook">Stop guessing at form from a 10-second clip. <strong>46 lifts on an animated 3D trainer</strong>, with the exact muscles lighting up on every rep.</p>
+              <ul class="feats">
+                <li>Form guides with steps, cues, common mistakes, breathing and tempo</li>
+                <li>Gym Mode: last session pre-filled, one tap per set, auto rest timer</li>
+                <li>Progressive-overload suggestions, plate calculator and PRs</li>
+                <li>A 3D body map of what your routine hits and what it misses</li>
+              </ul>
+              <div class="stack"><span class="tag">Three.js</span><span class="tag">React 19</span><span class="tag">Offline</span></div>
+              <div class="links">
+                <a class="btn go" href="https://repatlas.vercel.app">Start your workout</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- KMSense -->
+          <article class="project" style="--accent:#ffb020" data-tags="money everyday">
+            <a class="shot" href="https://kmsense.vercel.app" tabindex="-1" aria-hidden="true"><img src="assets/projects/kmsense.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Motoring · Running costs</div>
+              <h3><a href="https://kmsense.vercel.app">KMSense</a></h3>
+              <p class="hook">Fuel is only part of it. KMSense adds up service, insurance, loan interest and the value your vehicle loses into one honest number: <strong>what every km really costs you</strong>.</p>
+              <ul class="feats">
+                <li>Fuel and charging log with full-to-full mileage, for petrol, diesel, CNG and EVs</li>
+                <li>Expenses by category, monthly spend and where the money goes</li>
+                <li>Loan tracker on LoanSense's maths, with a one-tap prepayment plan</li>
+                <li>Insurance, PUC, service and FASTag reminders by date or km, exportable to your calendar</li>
+                <li>Search a car or bike to fill in its variant, price and claimed mileage, or import your Fuelio history</li>
+              </ul>
+              <div class="stack"><span class="tag">React 19</span><span class="tag">PWA</span><span class="tag">Offline</span></div>
+              <div class="links">
+                <a class="btn go" href="https://kmsense.vercel.app">Find your cost per km</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tara Roulette -->
+          <article class="project" style="--accent:#e9c46a" data-tags="everyday oss">
+            <a class="shot" href="https://github.com/pavan-98/roulette" tabindex="-1" aria-hidden="true"><img src="assets/projects/roulette.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Games · Multiplayer</div>
+              <h3><a href="https://github.com/pavan-98/roulette">Tara Roulette</a></h3>
+              <p class="hook">Casino night with friends. <strong>One host deals, everyone plays on their phone</strong>, joining with a 6-character code or a QR scan.</p>
+              <ul class="feats">
+                <li>A full felt layout built for phones, with straight, split, street, corner and six-line bets</li>
+                <li>Dealer tools: chip ledger with CSV export, a live heatmap and house exposure per number</li>
+                <li>Provably fair: each spin's seed hash is published before betting and checked on every device</li>
+                <li>Big-screen spectator mode, and a solo practice mode that works offline</li>
+              </ul>
+              <div class="stack"><span class="tag">Preact</span><span class="tag">Durable Objects</span><span class="tag">WebSockets</span><span class="tag">PWA</span></div>
+              <div class="links">
+                <a class="btn go" href="https://github.com/pavan-98/roulette">See the source</a>
+              </div>
+              <p class="note">For fun among friends. No real-money gambling happens in the app.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid">
+          <!-- Taaza -->
+          <article class="project" style="--accent:#0ea5e9" data-tags="money everyday oss">
+            <a class="shot" href="https://pavan-98.github.io/aggregator/" tabindex="-1" aria-hidden="true"><img src="assets/projects/taaza.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>News · English &amp; Telugu</div>
+              <h3><a href="https://pavan-98.github.io/aggregator/">Taaza · తాజా</a></h3>
+              <p class="hook"><strong>Fresh news, zero ads.</strong> Your city's headlines plus today's gold rate for every karat.</p>
+              <ul class="feats">
+                <li>13 cities and 12 topics, swipe to switch</li>
+                <li>Gold and silver trends with a jewellery bill calculator</li>
+                <li>Runs free on GitHub: no server, no trackers</li>
+              </ul>
+              <div class="links">
+                <a class="btn go" href="https://pavan-98.github.io/aggregator/">Read today's news</a>
+                <a class="btn" href="https://github.com/pavan-98/aggregator">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Daily Dev Console -->
+          <article class="project" style="--accent:#4f46e5" data-tags="ai everyday devtools">
+            <a class="shot" href="https://dailydevconsole.vercel.app" tabindex="-1" aria-hidden="true"><img src="assets/projects/dev-console.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Developer tools</div>
+              <h3><a href="https://dailydevconsole.vercel.app">Daily Dev Console</a></h3>
+              <p class="hook"><strong>Your whole dev day on one tab.</strong> A drag-and-drop dashboard that replaces a dozen bookmarks.</p>
+              <ul class="feats">
+                <li>Todos, notes, focus timer, weather and tech news</li>
+                <li>JSON tools, converters, UUID, password and QR generators</li>
+                <li>Offline AI chat on Chrome's built-in model</li>
+              </ul>
+              <div class="links">
+                <a class="btn go" href="https://dailydevconsole.vercel.app">Open the console</a>
+                <span class="tag">Angular 20</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- BAC -->
+          <article class="project" style="--accent:#dc2626" data-tags="everyday oss">
+            <a class="shot" href="https://bac-calculator-rho.vercel.app/" tabindex="-1" aria-hidden="true"><img src="assets/projects/bac-calculator.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Road safety</div>
+              <h3><a href="https://bac-calculator-rho.vercel.app/">Can I Drive?</a></h3>
+              <p class="hook"><strong>Not a percentage. A time.</strong> Tap your drinks and see when you'll be under India's 0.03% limit.</p>
+              <ul class="feats">
+                <li>Big buttons, live answers, undo, no typing</li>
+                <li>Converts police breathalyser readings into plain answers</li>
+                <li>One-tap ride links and emergency numbers, offline</li>
+              </ul>
+              <div class="links">
+                <a class="btn go" href="https://bac-calculator-rho.vercel.app/">Check before you drive</a>
+                <a class="btn" href="https://github.com/pavan-98/bac-limit-calculator">Source</a>
+              </div>
+              <p class="note">Estimates only. When in doubt, don't drive.</p>
+            </div>
+          </article>
+
+          <!-- Apartment Maintenance -->
+          <article class="project" style="--accent:#16a34a" data-tags="money oss">
+            <a class="shot" href="https://github.com/pavan-98/apartment-maintenance" tabindex="-1" aria-hidden="true"><img src="assets/projects/apartment-maintenance.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Community · Housing</div>
+              <h3><a href="https://github.com/pavan-98/apartment-maintenance">Apartment Maintenance</a></h3>
+              <p class="hook"><strong>The paper maintenance book, replaced.</strong> Built for a real 15-flat building.</p>
+              <ul class="feats">
+                <li>Paid and unpaid flats, monthly balance sheets and bill photos</li>
+                <li>Bilingual notices, push and WhatsApp reminders</li>
+                <li>Manager roles, full edit history and printable pages</li>
+              </ul>
+              <div class="links">
+                <a class="btn go" href="https://github.com/pavan-98/apartment-maintenance">Set it up for your building</a>
+              </div>
+              <p class="note">The live app is private to its residents.</p>
+            </div>
+          </article>
+        </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <h3>Open-source developer tools</h3>
+            <p>Published on npm, MIT licensed.</p>
+          </div>
+          <div class="grid">
+            <!-- repo-onboard -->
+            <article class="project" style="--accent:#a78bfa" data-tags="devtools ai oss">
+              <a class="shot" href="https://github.com/pavan-98/repo-onboard" tabindex="-1" aria-hidden="true"><img src="assets/projects/repo-onboard.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+              <div class="body">
+                <div class="kicker"><i></i>CLI · AI coding agents</div>
+                <h3><a href="https://github.com/pavan-98/repo-onboard">repo-onboard</a></h3>
+                <p class="hook"><strong>One source of truth for every AI coding agent and every new teammate.</strong> It reads your repo and writes the instructions for you.</p>
+                <ul class="feats">
+                  <li>Generates <code>AGENTS.md</code> with your real build, test and lint commands</li>
+                  <li>Thin adapters for Claude Code, Codex, Copilot, Gemini CLI, Cursor and more</li>
+                  <li><code>repo-onboard check</code> fails CI when docs drift from the code</li>
+                </ul>
+                <div class="links">
+                  <a class="btn go" href="https://www.npmjs.com/package/repo-onboard">npm</a>
+                  <a class="btn" href="https://github.com/pavan-98/repo-onboard">Source</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- ngx-feature-flag-guard -->
+            <article class="project" style="--accent:#dd0031" data-tags="devtools oss">
+              <a class="shot" href="https://github.com/pavan-98/ngx-feature-flags" tabindex="-1" aria-hidden="true"><img src="assets/projects/ngx-feature-flags.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+              <div class="body">
+                <div class="kicker"><i></i>Angular library</div>
+                <h3><a href="https://github.com/pavan-98/ngx-feature-flags">ngx-feature-flag-guard</a></h3>
+                <p class="hook"><strong>Feature flags, the Angular way.</strong> One standard for how flags are resolved, guarded and rendered across an app.</p>
+                <ul class="feats">
+                  <li>Clear priority: remote, then local overrides, then static defaults</li>
+                  <li>A <code>*featureFlag</code> directive, a route guard and a service</li>
+                  <li>Fail-safe: anything unknown is off</li>
+                </ul>
+                <div class="links">
+                  <a class="btn go" href="https://www.npmjs.com/package/ngx-feature-flag-guard">npm</a>
+                  <a class="btn" href="https://github.com/pavan-98/ngx-feature-flags">Source</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <h3>More projects and experiments</h3>
+            <p>Smaller tools, concepts and things built for friends and clients.</p>
+          </div>
+          <div class="minis">
+            <article class="mini" data-tags="everyday">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🏪</span><span class="kicker">Angular · Vercel</span></div>
+              <h4><a href="https://business-hub-beta.vercel.app">Business Hub</a></h4>
+              <p>A themed web page for any local business, from restaurants to showrooms and boutiques, with a contact form.</p>
+              <div class="mini-links"><a href="https://business-hub-beta.vercel.app">Open the demo →</a></div>
+            </article>
+            <article class="mini" data-tags="everyday devtools">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">📄</span><span class="kicker">Puppeteer · Serverless</span></div>
+              <h4><a href="https://quote-generator-ws.vercel.app">Proposal &amp; Quote PDF Builder</a></h4>
+              <p>Write in Markdown with a live preview and get a branded A4 PDF with headers, footers and page numbers.</p>
+              <div class="mini-links"><a href="https://quote-generator-ws.vercel.app">Open the editor →</a></div>
+            </article>
+            <article class="mini" data-tags="money oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🪙</span><span class="kicker">Fintech concept</span></div>
+              <h4><a href="https://pavan-98.github.io/seggregator/">Balance Segregator</a></h4>
+              <p>Split one bank balance into purpose pots, such as rent and travel, without locking it away like a fixed deposit.</p>
+              <div class="mini-links"><a href="https://pavan-98.github.io/seggregator/">See the concept →</a><a href="https://github.com/pavan-98/seggregator">Source</a></div>
+            </article>
+            <article class="mini" data-tags="everyday oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🌦️</span><span class="kicker">Chrome extension</span></div>
+              <h4><a href="https://github.com/pavan-98/chromeweatherapp">Weather Chrome Extension</a></h4>
+              <p>The weather in your toolbar, plus a step-by-step guide to building your own Manifest V3 extension.</p>
+              <div class="mini-links"><a href="https://github.com/pavan-98/chromeweatherapp">Read the guide →</a></div>
+            </article>
+            <article class="mini" data-tags="everyday oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🎯</span><span class="kicker">Team tool</span></div>
+              <h4><a href="https://pavan-98.github.io/RandomNames/">Name Drop Selector</a></h4>
+              <p>Picks who gives the next stand-up update. Names come from the link, so a team can bookmark its own.</p>
+              <div class="mini-links"><a href="https://pavan-98.github.io/RandomNames/">Pick someone →</a><a href="https://github.com/pavan-98/RandomNames">Source</a></div>
+            </article>
+            <article class="mini" data-tags="oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🔪</span><span class="kicker">Just for fun</span></div>
+              <h4><a href="https://pavan-98.github.io/dexterquotes/">Dexter Quotes</a></h4>
+              <p>A random quote from the TV series Dexter on every visit. Open to pull requests with new quotes.</p>
+              <div class="mini-links"><a href="https://pavan-98.github.io/dexterquotes/">Get a quote →</a><a href="https://github.com/pavan-98/dexterquotes">Source</a></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <h3>Hardware and tinkering</h3>
+            <p>Where software meets solder.</p>
+          </div>
+          <div class="minis">
+            <article class="mini" data-tags="hardware oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">🏍️</span><span class="kicker">Arduino</span></div>
+              <h4><a href="https://github.com/pavan-98/fpstart">Fingerprint Bike Ignition</a></h4>
+              <p>Keys can be copied, fingerprints can't. An Arduino Uno, an R307 fingerprint sensor and a relay start the bike.</p>
+              <div class="mini-links"><a href="https://github.com/pavan-98/fpstart">Wiring and code →</a></div>
+            </article>
+            <article class="mini" data-tags="hardware oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">💡</span><span class="kicker">ESP8266 · Android</span></div>
+              <h4><a href="https://github.com/pavan-98/ghome">ESP8266 Home Control</a></h4>
+              <p>Switch home appliances over Wi-Fi from an Android app, the web or Blynk, with over-the-air updates and an LCD status display.</p>
+              <div class="mini-links"><a href="https://github.com/pavan-98/ghome">Sketches and app →</a></div>
+            </article>
+            <article class="mini" data-tags="hardware oss">
+              <div class="mini-top"><span class="emoji" aria-hidden="true">💬</span><span class="kicker">Windows CMD</span></div>
+              <h4><a href="https://github.com/pavan-98/lanchat">LAN Chat</a></h4>
+              <p>Accounts, logins and a group chat over a shared network folder, written entirely in batch scripts.</p>
+              <div class="mini-links"><a href="https://github.com/pavan-98/lanchat">See how →</a></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <h3>Where it started</h3>
+            <p>Early projects from 2019 to 2021.</p>
+          </div>
+          <div class="early">
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/cnext">CNEXT: e-commerce for remote areas</a>
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/gmaps">Google Maps custom navigation</a>
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/weather-app">OpenWeather app</a>
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/random-joke-generator">Random joke generator</a>
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/tindog">TinDog: Bootstrap landing page</a>
+            <a class="tag" data-tags="oss" href="https://github.com/pavan-98/microsoft-clone">Microsoft homepage clone</a>
+          </div>
+        </div>
+        <p class="empty" hidden>Nothing in this category yet.</p>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <div>
+          <div class="section-head"><h2>About me</h2></div>
+          <p>I'm a Full Stack Engineer who turns ideas into fast, reliable, user-friendly software. Today that means pairing solid engineering fundamentals with AI: shipping LLM-powered features, automating the boring parts with AI agents, and using AI coding tools to move from idea to production faster without compromising on quality.</p>
+          <p>I care about the craft: clean architecture, great UX, and software that genuinely makes people's lives easier.</p>
+          <p class="muted">Outside of tech: long motorbiking trips, good books and podcasts, tinkering with gadgets and home automation.</p>
+        </div>
+        <div>
+          <div class="card">
+            <h3>Currently exploring</h3>
+            <div class="stack"><span class="tag">LLM apps</span><span class="tag">AI agents</span><span class="tag">RAG</span><span class="tag">Model Context Protocol</span></div>
+          </div>
+          <div class="card">
+            <h3>Building with</h3>
+            <div class="stack">
+              <span class="tag">TypeScript</span><span class="tag">Angular</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">Three.js</span><span class="tag">Tailwind</span>
+              <span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Cloudflare</span><span class="tag">Vercel</span><span class="tag">Docker</span>
+              <span class="tag">Claude</span><span class="tag">OpenAI</span><span class="tag">LangChain</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Ask me about</h3>
+            <div class="stack"><span class="tag">Full stack development</span><span class="tag">Cloud architecture</span><span class="tag">Front-end performance</span><span class="tag">Building with AI</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Let's build something.</h2>
+          <p>Have an idea, a role, or feedback on one of the apps? I'd love to hear it.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:pavan@npavankalyan.com">pavan@npavankalyan.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/pavan-kalyan-neerukonda/recent-activity/articles/">Articles</a>
+          <a class="btn" href="https://www.buymeacoffee.com/nrkpavank">☕ Buy me a coffee</a>
+        </div>
+      </div>
+      <div class="fine">
+        <span>© <span id="year">2026</span> Pavan Kalyan Neerukonda</span>
+        <span>Hosted on GitHub Pages · <a href="https://github.com/pavan-98/pavan-98">Source</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.chip-btn');
+      var cards = document.querySelectorAll('#work [data-tags]');
+      var containers = document.querySelectorAll('#work .group, #work .projects, #work .grid, #work .minis, #work .early');
+      var empty = document.querySelector('#work .empty');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+          var shown = 0;
+          cards.forEach(function (card) {
+            var tags = (card.getAttribute('data-tags') || '').split(' ');
+            var match = f === 'all' || tags.indexOf(f) !== -1;
+            card.hidden = !match;
+            if (match) shown++;
+          });
+          containers.forEach(function (c) { c.hidden = !c.querySelector('[data-tags]:not([hidden])'); });
+          empty.hidden = shown !== 0;
+        });
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
