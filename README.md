@@ -160,7 +160,7 @@ Real products for real people: designed, built and shipped end to end. Every one
 - 🔒 No account: your data stays on your phone and works offline
 
 <p>
-  <a href="https://kmsense.vercel.app"><img src="https://img.shields.io/badge/Find_your_cost_per_km-kmsense.vercel.app-BEF264?style=for-the-badge&labelColor=0A0B0D" alt="Open KMSense" /></a>
+  <a href="https://kmsense.vercel.app"><img src="https://img.shields.io/badge/Find_your_cost_per_km-kmsense.vercel.app-FFB020?style=for-the-badge&labelColor=0D0B09" alt="Open KMSense" /></a>
   <img src="https://img.shields.io/badge/React_19-20232a?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
   <img src="https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA" />
 </p>
