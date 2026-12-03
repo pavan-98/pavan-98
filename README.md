@@ -16,7 +16,7 @@ I care about the craft: clean architecture, great UX, and software that genuinel
 
 Outside of tech, I love long motorbiking trips, good books and podcasts, tinkering with gadgets and home automation, and connecting with people.
 
-- 🚀 Shipped **10 free, installable web apps**, from loan maths to a 3D motorcycle wind tunnel. [See them below ↓](#-things-ive-built)
+- 🚀 Shipped **10 free, installable web apps** and an **Android app**, from loan maths to a 3D motorcycle wind tunnel. [See them below ↓](#-things-ive-built)
 - 🤖 Currently exploring **LLM apps, AI agents, RAG and the Model Context Protocol (MCP)**
 - 🛠️ Building across the stack with **Angular, React, Next.js, Node.js, AWS and GCP**
 - 👨‍💻 All my projects live in my [GitHub repos](https://github.com/pavan-98?tab=repositories)
@@ -163,6 +163,26 @@ Real products for real people: designed, built and shipped end to end. Every one
   <a href="https://kmsense.vercel.app"><img src="https://img.shields.io/badge/Find_your_cost_per_km-kmsense.vercel.app-FFB020?style=for-the-badge&labelColor=0D0B09" alt="Open KMSense" /></a>
   <img src="https://img.shields.io/badge/React_19-20232a?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
   <img src="https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA" />
+</p>
+
+<br/>
+
+<a href="https://github.com/pavan-98/call-sync"><img src="assets/projects/call-sync.jpg" alt="Call Sync: your calls, on every phone. A host phone's settings next to a receiver phone's call log." width="100%" /></a>
+
+### 📞 [Call Sync](https://github.com/pavan-98/call-sync): your calls, on every phone
+
+> One phone keeps the record, every other phone can see it. Call Sync turns a phone's call log into **an Excel, CSV or PDF file and a Google Sheet** that other phones read as a live call log.
+
+- 📲 **Host phone** saves each call right after it ends and on a schedule, and keeps calls Android has already deleted
+- 📊 **Your own Google Sheet** gets every new call, with no duplicates
+- 🔔 **Receiver phones** get a searchable call log with date filters and missed-call alerts
+- 👉 **Swipe right to call back**, left to send a message
+- 🔒 No servers, analytics or ads: calls go only to your folder and your sheet
+
+<p>
+  <a href="https://github.com/pavan-98/call-sync/releases/latest"><img src="https://img.shields.io/badge/Download_the_APK-Android_8.0+-3E65E4?style=for-the-badge&logo=android&logoColor=white" alt="Download the Call Sync APK" /></a>
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Jetpack_Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
 </p>
 
 <br/>
