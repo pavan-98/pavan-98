@@ -16,7 +16,7 @@ I care about the craft: clean architecture, great UX, and software that genuinel
 
 Outside of tech, I love long motorbiking trips, good books and podcasts, tinkering with gadgets and home automation, and connecting with people.
 
-- 🚀 Shipped **10 free, installable web apps** and an **Android app**, from loan maths to a 3D motorcycle wind tunnel. [See them below ↓](#-things-ive-built)
+- 🚀 Shipped **10 free, installable web apps** and **2 phone apps**, from turn-by-turn on a motorcycle dash to a 3D motorcycle wind tunnel. [See them below ↓](#-things-ive-built)
 - 🤖 Currently exploring **LLM apps, AI agents, RAG and the Model Context Protocol (MCP)**
 - 🛠️ Building across the stack with **Angular, React, Next.js, Node.js, AWS and GCP**
 - 👨‍💻 All my projects live in my [GitHub repos](https://github.com/pavan-98?tab=repositories)
@@ -32,6 +32,29 @@ Outside of tech, I love long motorbiking trips, good books and podcasts, tinkeri
 Real products for real people: designed, built and shipped end to end. Every one is **free**, needs **no sign-up**, keeps your data **on your device**, and installs on your phone like a native app.
 
 <br/>
+
+<a href="https://dashology.vercel.app"><img src="assets/projects/dashology.jpg" alt="Dashology: Google Maps turns, on your dash. The app's Home with a Kawasaki Z900 and the next turn." width="100%" /></a>
+
+### 🏍️ [Dashology](https://dashology.vercel.app): turn-by-turn on your Kawasaki's dash
+
+> Your bike's TFT dash can show the next turn, but only through Kawasaki's own app. Dashology talks to the dash directly over Bluetooth LE, with no Rideology and no Kawasaki account, and turns your phone into the bike's navigator, data logger and logbook.
+
+- 🧭 **Directions on the dash:** Google Maps' turns on Android, counted down smoothly with your speed, or Dashology's own **offline navigation** (fastest, curvy or extra curvy, no motorways or tolls if you like). On iPhone, Apple Maps routes with spoken turns and a **Live Activity** on the Lock Screen
+- 🗺️ **Ride recording:** once a second, the bike's own values with the GPS track: charts of speed, revs and lean, the bends of the ride and your records. Export as GPX or Rideology's CSV
+- 📊 **The bike's data:** fuel gauge with range and litres left, odometer and trips, battery voltage, temperatures, maintenance reminders, and where you parked
+- 🔧 **Settings on the bike:** change riding mode, power, KTRC, quick shifter and shift lamp from the phone, and save favourites as profiles
+- ⛽ **Logbook:** refuels noticed at the pump with your fuel economy, the 12 V battery over time and a maintenance log
+- 📸 **Share a ride** as a picture made for stories, and 🔑 it **starts by itself** when you switch the bike on
+
+<p>
+  <a href="https://dashology.vercel.app/download"><img src="https://img.shields.io/badge/Download_for_Android-dashology.vercel.app-79BE25?style=for-the-badge&logo=android&logoColor=white&labelColor=0E1013" alt="Download Dashology for Android" /></a>
+  <a href="https://dashology.vercel.app/#iphone"><img src="https://img.shields.io/badge/iPhone-iOS_18+-0E1013?style=for-the-badge&logo=apple&logoColor=white" alt="Dashology for iPhone" /></a>
+  <img src="https://img.shields.io/badge/Bluetooth_LE-0082FC?style=for-the-badge&logo=bluetooth&logoColor=white" alt="Bluetooth LE" />
+</p>
+
+<sub>Not affiliated with or endorsed by Kawasaki or Google.</sub>
+
+<br/><br/>
 
 <a href="https://loansense.in"><img src="assets/projects/loansense.jpg" alt="LoanSense: a ₹50 lakh home loan costs ₹54 lakh in interest. See what your EMI really costs, and how to cut it." width="100%" /></a>
 
