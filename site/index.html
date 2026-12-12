@@ -137,7 +137,7 @@
 
     /* Compact grid */
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 24px; }
-    .grid .project { grid-template-columns: 1fr; }
+    .grid .project, .project.text-only { grid-template-columns: 1fr; }
     .grid .project .shot { order: 0; }
     .grid .project h3 { font-size: 22px; }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
@@ -208,7 +208,7 @@
       <div class="wrap">
         <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Full Stack Engineer · AI Tinkerer · Motorbike Rider</span>
         <h1>Hi, I'm Pavan. I build things people <span class="hl">actually use.</span></h1>
-        <p class="lead">Ten free, installable web apps, from loan maths to a 3D motorcycle wind tunnel, plus an Android app, open-source developer tools and a few things with solder on them. Designed, built and shipped end to end. Powered by chai, Claude and petrol.</p>
+        <p class="lead">Ten free, installable web apps, from loan maths to a 3D motorcycle wind tunnel, plus three phone apps, open-source developer tools, an Android port of an open-source download manager and a few things with solder on them. Designed, built and shipped end to end. Powered by chai, Claude and petrol.</p>
         <div class="actions">
           <a class="btn primary" href="#work">See what I've built
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
@@ -221,7 +221,7 @@
         </div>
 
         <div class="pillars" role="list">
-          <div class="pillar" role="listitem"><b>11 apps</b><span>10 on the web, 1 on Android</span></div>
+          <div class="pillar" role="listitem"><b>13 apps</b><span>10 on the web, 3 for phones</span></div>
           <div class="pillar" role="listitem"><b>2 npm packages</b><span>open source, MIT</span></div>
           <div class="pillar" role="listitem"><b>₹0, no sign-up</b><span>open it and go</span></div>
           <div class="pillar" role="listitem"><b>On-device</b><span>your data stays yours</span></div>
@@ -250,6 +250,29 @@
 
         <div class="group">
         <div class="projects">
+          <!-- Dashology -->
+          <article class="project" style="--accent:#79be25" data-tags="everyday">
+            <a class="shot" href="https://dashology.vercel.app" tabindex="-1" aria-hidden="true"><img src="assets/projects/dashology.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Motorcycles · Android &amp; iPhone</div>
+              <h3><a href="https://dashology.vercel.app">Dashology</a></h3>
+              <p class="hook">Turn-by-turn, <strong>on your Kawasaki's TFT dash</strong>. Dashology talks to the dash over Bluetooth LE by itself, with no Rideology and no Kawasaki account.</p>
+              <ul class="feats">
+                <li>Google Maps' turns on the dash on Android, or its own offline navigation with curvy routes; Apple Maps routes and a Live Activity on iPhone</li>
+                <li>Records every ride once a second with the bike's own data: track, speed, revs, lean and the bends of the ride</li>
+                <li>Fuel, range, battery, trips and maintenance, and changes riding mode, power, KTRC and quick shifter from the phone</li>
+                <li>A logbook of refuels, the 12 V battery and maintenance, and ride cards made for stories</li>
+                <li>Connects by itself when you switch the bike on, and your data stays on your phone</li>
+              </ul>
+              <div class="stack"><span class="tag">Java</span><span class="tag">Swift</span><span class="tag">Bluetooth LE</span><span class="tag">OpenStreetMap</span></div>
+              <div class="links">
+                <a class="btn go" href="https://dashology.vercel.app/download">Download for Android</a>
+                <a class="btn" href="https://dashology.vercel.app/#iphone">iPhone</a>
+              </div>
+              <p class="note">Android 13+ or iOS 18+. Not affiliated with Kawasaki or Google.</p>
+            </div>
+          </article>
+
           <!-- LoanSense -->
           <article class="project" style="--accent:#2563eb" data-tags="money ai">
             <a class="shot" href="https://loansense.in" tabindex="-1" aria-hidden="true"><img src="assets/projects/loansense.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
@@ -395,6 +418,29 @@
             </div>
           </article>
 
+          <!-- GST Calc -->
+          <article class="project" style="--accent:#0f7b5f" data-tags="money everyday">
+            <a class="shot" href="https://github.com/pavan-98/gst-calculator" tabindex="-1" aria-hidden="true"><img src="assets/projects/gst-calc.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+            <div class="body">
+              <div class="kicker"><i></i>Android · Small business</div>
+              <h3><a href="https://github.com/pavan-98/gst-calculator">GST Calc</a></h3>
+              <p class="hook">GST in one tap, bills in one more. A desk-style GST calculator and a bill maker that turns a sale into <strong>an A4 tax invoice with your logo and signature</strong>.</p>
+              <ul class="feats">
+                <li>Add or remove GST at every slab since September 2025, or a custom rate, with the CGST + SGST or IGST split</li>
+                <li>A calculator that works like the one on the shop counter: TAX+ and TAX&minus;, memory, grand total and <code>00</code></li>
+                <li>Bills with HSN/SAC codes, discounts and a rate per item, a tax summary per slab and the amount in words</li>
+                <li>Draw your signature with a finger or use a photo of it; the white paper is made transparent</li>
+                <li>Searchable history, exact decimal maths and Indian digit grouping. No internet permission, no ads</li>
+              </ul>
+              <div class="stack"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">PDF</span><span class="tag">Offline</span></div>
+              <div class="links">
+                <a class="btn go" href="https://github.com/pavan-98/gst-calculator/raw/main/apk/GSTCalculator.apk">Download the APK</a>
+                <a class="btn" href="https://github.com/pavan-98/gst-calculator">Screenshots</a>
+              </div>
+              <p class="note">Android 7.0 or newer, about 1.4 MB.</p>
+            </div>
+          </article>
+
           <!-- Tara Roulette -->
           <article class="project" style="--accent:#e9c46a" data-tags="everyday oss">
             <a class="shot" href="https://github.com/pavan-98/roulette" tabindex="-1" aria-hidden="true"><img src="assets/projects/roulette.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
@@ -537,6 +583,34 @@
                 <div class="links">
                   <a class="btn go" href="https://www.npmjs.com/package/ngx-feature-flag-guard">npm</a>
                   <a class="btn" href="https://github.com/pavan-98/ngx-feature-flags">Source</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <h3>Open-source contributions</h3>
+            <p>Features I built for other people's projects, merged upstream.</p>
+          </div>
+          <div class="projects">
+            <!-- Mister Download Manager: Android app -->
+            <article class="project text-only" style="--accent:#2a78d6" data-tags="oss devtools">
+              <div class="body">
+                <div class="kicker"><i></i>Rust · Android · Upstream contribution</div>
+                <h3><a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager for Android</a></h3>
+                <p class="hook">Mister Download Manager is a free, open-source download manager written from scratch in Rust for Windows, macOS and Linux. <strong>I built its Android app</strong>: the same Rust engine, with an interface made for a phone.</p>
+                <ul class="feats">
+                  <li>Ported the shared Rust crates to Android and run MDM's headless core inside a service, driven over JNI by a native Kotlin and Jetpack Compose UI</li>
+                  <li>Segmented downloads that resume, torrents with file choice, and videos, playlists and channels through yt-dlp with ffmpeg bundled</li>
+                  <li>Queues, the Scheduler, debrid accounts, Wi-Fi only, share-to-download and magnet links, in every language the desktop app has</li>
+                  <li>CI that builds APKs for every processor and runs the app's tests on an emulator</li>
+                </ul>
+                <div class="stack"><span class="tag">Rust</span><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">JNI</span><span class="tag">GPL-3.0</span></div>
+                <div class="links">
+                  <a class="btn go" href="https://github.com/anefzaoui/misterdownloadmanager/pulls?q=is%3Apr+author%3Apavan-98">My pull requests</a>
+                  <a class="btn" href="https://misterdownloadmanager.com">The project</a>
                 </div>
               </div>
             </article>
