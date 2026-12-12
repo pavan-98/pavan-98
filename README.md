@@ -16,7 +16,7 @@ I care about the craft: clean architecture, great UX, and software that genuinel
 
 Outside of tech, I love long motorbiking trips, good books and podcasts, tinkering with gadgets and home automation, and connecting with people.
 
-- 🚀 Shipped **10 free, installable web apps** and **2 phone apps**, from turn-by-turn on a motorcycle dash to a 3D motorcycle wind tunnel. [See them below ↓](#-things-ive-built)
+- 🚀 Shipped **10 free, installable web apps** and **3 phone apps**, from turn-by-turn on a motorcycle dash to a 3D motorcycle wind tunnel. [See them below ↓](#-things-ive-built)
 - 🤖 Currently exploring **LLM apps, AI agents, RAG and the Model Context Protocol (MCP)**
 - 🛠️ Building across the stack with **Angular, React, Next.js, Node.js, AWS and GCP**
 - 👨‍💻 All my projects live in my [GitHub repos](https://github.com/pavan-98?tab=repositories)
@@ -210,6 +210,27 @@ Real products for real people: designed, built and shipped end to end. Every one
 
 <br/>
 
+<a href="https://github.com/pavan-98/gst-calculator"><img src="assets/projects/gst-calc.jpg" alt="GST Calc: GST in one tap, bills in one more. A desk-style GST calculator and a bill maker for India." width="100%" /></a>
+
+### 🧾 [GST Calc](https://github.com/pavan-98/gst-calculator): GST in one tap, bills in one more
+
+> The calculator on every shop counter, now with a bill book attached. GST Calc adds or removes GST in one tap, then turns the sale into **an A4 tax invoice with your logo and signature**, ready to share on WhatsApp.
+
+- 🧮 **GST both ways:** add or remove GST at every slab since September 2025 (0% to 40%) or a custom rate, with the CGST + SGST or IGST split
+- 🖩 **A desk calculator:** `TAX+` and `TAX−` keys, a one-tap rate bar, memory, grand total, `%` and `00`
+- 🧾 **Bill maker:** HSN/SAC codes, quantity, discount and a GST rate per item, a tax summary per slab, round-off and the amount in words
+- ✍️ **Your brand on every bill:** business name, GSTIN, logo, and a signature drawn with your finger or taken from a photo
+- 🕘 **History** of every calculation and bill, searchable and one tap to reopen
+- 🔒 Exact decimal maths and Indian digit grouping (₹1,23,456.00). No internet permission, no ads, no tracking
+
+<p>
+  <a href="https://github.com/pavan-98/gst-calculator/raw/main/apk/GSTCalculator.apk"><img src="https://img.shields.io/badge/Download_the_APK-Android_7.0+-0F7B5F?style=for-the-badge&logo=android&logoColor=white" alt="Download the GST Calc APK" /></a>
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Jetpack_Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+</p>
+
+<br/>
+
 <table>
   <tr>
     <td width="50%" valign="top">
@@ -268,6 +289,25 @@ Real products for real people: designed, built and shipped end to end. Every one
     </td>
   </tr>
 </table>
+
+---
+
+## 🤝 Open-Source Contributions
+
+### ⬇️ [Mister Download Manager](https://github.com/anefzaoui/misterdownloadmanager): the Android app
+
+[Mister Download Manager](https://misterdownloadmanager.com) is a free, open-source download manager written from scratch in Rust for Windows, macOS and Linux. **I built its Android app**, and my pull requests are merged into the official repository.
+
+- 🦀 **Same engine, new platform:** ported the shared Rust crates to Android and run MDM's headless core inside a service, driven over JNI by a native **Kotlin + Jetpack Compose** UI
+- 📥 Segmented downloads that resume, **torrents** with file choice, and **videos, playlists and channels** through yt-dlp with ffmpeg bundled
+- 🗓️ Queues, the Scheduler, debrid accounts, Wi-Fi only, share-to-download and magnet links, in every language the desktop app speaks
+- ✅ CI that builds APKs for every processor and runs the app's tests on an emulator
+
+<p>
+  <a href="https://github.com/anefzaoui/misterdownloadmanager/pulls?q=is%3Apr+author%3Apavan-98"><img src="https://img.shields.io/badge/My_pull_requests-anefzaoui%2Fmisterdownloadmanager-2A78D6?style=for-the-badge&logo=github&logoColor=white" alt="My pull requests to Mister Download Manager" /></a>
+  <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+</p>
 
 ---
 
