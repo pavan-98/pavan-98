@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="nrkpavank" data-description="Support me on Buy me a coffee!" data-message="" data-color="#FFDD00" data-position="Right" data-x_margin="18" data-y_margin="18" defer></script>
   <style>
     :root {
       --bg: #f7f7f5;
@@ -189,6 +190,37 @@
     .contact p { margin: 0; color: var(--text-muted); }
     .fine { margin-top: 40px; font-size: 13px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
     .fine a { color: var(--text-muted); }
+
+    /* Buy me a coffee: the nav's and footer's button, and the popup (#support) */
+    .nav .nav-links { margin-left: auto; }
+    .coffee-btn { display: inline-flex; flex: none; border-radius: 10px; line-height: 0; box-shadow: 0 6px 20px rgba(255, 221, 0, .22); transition: transform .15s ease, box-shadow .15s ease; }
+    .coffee-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(255, 221, 0, .35); }
+    .coffee-btn img { display: block; width: auto; height: 44px; }
+    .nav .coffee-btn img { height: 38px; }
+    .coffee-btn.big { border-radius: 14px; }
+    .coffee-btn.big img { height: 58px; }
+    @media (max-width: 560px) { .nav .coffee-btn img { height: 34px; } .nav-links { gap: 14px; } }
+    .support-note { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 18px 20px; border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--border); }
+    .support-note p { margin: 0; color: var(--text-muted); max-width: 60ch; }
+    dialog.support { width: min(460px, calc(100% - 32px)); padding: 32px 28px 26px; border: 1px solid var(--border); border-radius: 22px; background: var(--bg-elev); color: var(--text); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); text-align: center; }
+    dialog.support[open] { animation: support-in .28s ease-out; }
+    dialog.support::backdrop { background: rgba(5, 6, 8, .55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    dialog.support:focus-visible, dialog.support h2:focus { outline: none; }
+    dialog.support h2 { font-size: 23px; line-height: 1.2; margin: 14px 0 12px; }
+    dialog.support p { font-size: 15px; color: var(--text-muted); margin: 0 0 10px; }
+    .support-cup { width: 76px; height: 76px; margin: 0 auto; display: grid; place-items: center; border-radius: 50%; background: #FFDD00; box-shadow: 0 10px 30px rgba(255, 221, 0, .25); }
+    .support-cup img { width: auto; height: 46px; }
+    .support-actions { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 20px; }
+    .support-later, .support-close { border: 0; background: none; cursor: pointer; font: 600 15px Inter, system-ui, sans-serif; color: var(--text-muted); }
+    .support-later { padding: 10px 16px; border-radius: 999px; }
+    .support-later:hover { color: var(--text); }
+    .support-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; }
+    .support-close:hover { background: var(--bg-soft); color: var(--text); }
+    .support-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+    @keyframes support-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+    @media (prefers-reduced-motion: reduce) { dialog.support[open] { animation: none; } }
+    /* the floating widget sits in the corner: the footer has room under it */
+    footer { padding-bottom: 110px; }
   </style>
 </head>
 <body>
@@ -200,6 +232,12 @@
         <a href="#about">About</a>
         <a class="keep" href="#contact">Contact</a>
       </nav>
+      <a class="coffee-btn" href="https://buymeacoffee.com/nrkpavank" target="_blank" rel="noopener" title="Buy me a coffee">
+        <picture>
+          <source media="(max-width: 560px)" srcset="assets/support/bmc-button-cup.webp" width="153" height="153">
+          <img src="assets/support/bmc-button.webp" alt="Buy me a coffee" width="545" height="153">
+        </picture>
+      </a>
     </div>
   </header>
 
@@ -747,8 +785,11 @@
         <div class="actions">
           <a class="btn primary" href="mailto:pavan@npavankalyan.com">pavan@npavankalyan.com</a>
           <a class="btn" href="https://www.linkedin.com/in/pavan-kalyan-neerukonda/recent-activity/articles/">Articles</a>
-          <a class="btn" href="https://www.buymeacoffee.com/nrkpavank">☕ Buy me a coffee</a>
         </div>
+      </div>
+      <div class="support-note">
+        <p>My apps are free. A coffee helps pay the developer accounts that bring them to the Play Store and the App Store.</p>
+        <a class="coffee-btn" href="https://buymeacoffee.com/nrkpavank" target="_blank" rel="noopener"><img src="assets/support/bmc-button.webp" alt="Buy me a coffee" width="545" height="153"></a>
       </div>
       <div class="fine">
         <span>© <span id="year">2026</span> Pavan Kalyan Neerukonda</span>
@@ -756,6 +797,22 @@
       </div>
     </div>
   </footer>
+
+  <dialog class="support" id="support" aria-labelledby="support-title">
+    <button class="support-close" type="button" data-support-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="support-cup"><img src="assets/support/bmc-cup.webp" alt="" width="83" height="120"></div>
+    <h2 id="support-title" tabindex="-1" autofocus>Help bring my apps to the Play Store and the App Store</h2>
+    <p>My apps are free, and I build them on my own. To put them on Google Play and Apple's App Store, I need
+      a developer account with each: a one-time fee for Google Play and a yearly one for Apple.</p>
+    <p>A coffee goes towards those charges, so you can install and update apps like Dashology from the stores
+      like any other app.</p>
+    <div class="support-actions">
+      <a class="coffee-btn big" href="https://buymeacoffee.com/nrkpavank" target="_blank" rel="noopener" data-support-give><img src="assets/support/bmc-button.webp" alt="Buy me a coffee" width="545" height="153"></a>
+      <button class="support-later" type="button" data-support-close>Maybe later</button>
+    </div>
+  </dialog>
 
   <script>
     (function () {
@@ -779,6 +836,33 @@
         });
       });
       document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+
+    // The Buy me a coffee popup: once after 25 s on the page, at most once a month, and not for half a
+    // year once its link has been followed (kept in localStorage only). #support opens it at once.
+    (function () {
+      var dialog = document.getElementById('support');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      var KEY = 'pavan-support', DAY = 86400000;
+      function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+      function save(state) {
+        try { var s = read(); for (var k in state) s[k] = state[k]; localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* private mode */ }
+      }
+      function open() {
+        if (dialog.open || document.querySelector('dialog[open]')) return;
+        dialog.showModal();
+        save({ shown: Date.now() });
+      }
+      dialog.querySelectorAll('[data-support-close]').forEach(function (b) { b.addEventListener('click', function () { dialog.close(); }); });
+      dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+      document.querySelectorAll('.coffee-btn').forEach(function (a) {
+        a.addEventListener('click', function () { save({ gave: Date.now() }); if (dialog.open) dialog.close(); });
+      });
+      if (location.hash === '#support') { open(); return; }
+      var state = read(), now = Date.now();
+      if (state.gave && now - state.gave < 180 * DAY) return;
+      if (state.shown && now - state.shown < 30 * DAY) return;
+      setTimeout(open, 25000);
     })();
   </script>
 </body>
