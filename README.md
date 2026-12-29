@@ -119,9 +119,9 @@ Real products for real people: designed, built and shipped end to end. Every one
 
 <br/>
 
-<a href="https://parcelboard.vercel.app"><img src="assets/projects/parcelboard.jpg" alt="Parcelboard: every parcel, one board. Paste tracking numbers from any Indian courier and see where each one is." width="100%" /></a>
+<a href="https://parcelboard-app.vercel.app"><img src="assets/projects/parcelboard.jpg" alt="Parcelboard: every parcel, one board. Paste tracking numbers from any Indian courier and see where each one is." width="100%" /></a>
 
-### 📦 [Parcelboard](https://parcelboard.vercel.app): every parcel, one board
+### 📦 [Parcelboard](https://parcelboard-app.vercel.app): every parcel, one board
 
 > Five orders, five couriers, five tracking sites. Or one board. Paste every tracking number from your SMS, email or order page, and Parcelboard lines your parcels up like a railway station's running-status board.
 
@@ -133,7 +133,7 @@ Real products for real people: designed, built and shipped end to end. Every one
 - 🔒 No account, no database: your list stays in your browser and opens offline
 
 <p>
-  <a href="https://parcelboard.vercel.app"><img src="https://img.shields.io/badge/Track_your_parcels-parcelboard.vercel.app-F6C400?style=for-the-badge&labelColor=141414" alt="Open Parcelboard" /></a>
+  <a href="https://parcelboard-app.vercel.app"><img src="https://img.shields.io/badge/Track_your_parcels-parcelboard--app.vercel.app-F6C400?style=for-the-badge&labelColor=141414" alt="Open Parcelboard" /></a>
   <img src="https://img.shields.io/badge/Next.js_16-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
   <img src="https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white" alt="shadcn/ui" />
 </p>
